@@ -40,11 +40,20 @@ function renderUsers(list) {
 
 searchInput.addEventListener("input", () => {
   const term = searchInput.value.toLowerCase();
-  const filtered = users.filter(u =>
-    u.name.toLowerCase().includes(term)
-  );
-  renderUsers(filtered);
+
+  loading.style.display = "block";
+  userList.innerHTML = "";
+
+  setTimeout(() => {
+    const filtered = users.filter(u =>
+      u.name.toLowerCase().includes(term)
+    );
+
+    loading.style.display = "none";
+    renderUsers(filtered);
+  }, 1000);
 });
+
 
 sortSelect.addEventListener("change", () => {
   let sorted = [...users];
